@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Accesorios Cel</title>
+<style>
+  :root {
+    --naranja: #ff6600;
+    --blanco: #fff;
+    --gris-claro: #f5f5f5;
+    --gris-oscuro: #333;
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background-color: var(--gris-claro);
+    color: var(--gris-oscuro);
+  }
+
+  header {
+    background-color: var(--naranja);
+    color: var(--blanco);
+    padding: 1rem 1.5rem;
+    position: fixed;
+    width: 100%;
+    top: 0;
+    z-index: 1000;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  header h1 {
+    margin: 0;
+    font-size: 1.5rem;
+    cursor: pointer;
+  }
+
+  /* Menu hamburguesa */
+  .menu-toggle {
+    display: none;
+    flex-direction: column;
+    cursor: pointer;
+  }
+
+  .menu-toggle div {
+    width: 25px;
+    height: 3px;
+    background: var(--blanco);
+    margin: 4px 0;
+    transition: 0.4s;
+  }
+
+  nav {
+    display: flex;
+    gap: 1.5rem;
+  }
+
+  nav a {
+    color: var(--blanco);
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 1rem;
+  }
+
+  nav a:hover {
+    text-decoration: underline;
+  }
+
+  /* Responsive menu */
+  @media (max-width: 768px) {
+    .menu-toggle {
+      display: flex;
+    }
+
+    nav {
+      position: fixed;
+      top: 60px;
+      right: 0;
+      background: var(--naranja);
+      height: calc(100% - 60px);
+      width: 200px;
+      flex-direction: column;
+      padding: 1rem;
+      transform: translateX(100%);
+      transition: transform 0.3s ease-in-out;
+      box-shadow: -2px 0 5px rgba(0,0,0,0.3);
+    }
+
+    nav.active {
+      transform: translateX(0);
+    }
+
+    nav a {
+      margin: 1rem 0;
+      font-size: 1.2rem;
+    }
+  }
+
+  main {
+    margin-top: 60px;
+    padding: 1rem 1.5rem 2rem;
+  }
+
+  section {
+    margin-bottom: 2rem;
+  }
+
+  /* Galería */
+  .gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fill,minmax(160px,1fr));
+    gap: 1rem;
+  }
+
+  .gallery-item {
+    text-align: center;
+  }
+
+  .gallery-item img {
+    width: 100%;
+    height: 140px;
+    object-fit: cover;
+    border-radius: 8px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+    cursor: pointer;
+    transition: transform 0.2s ease-in-out;
+  }
+
+  .gallery-item img:hover {
+    transform: scale(1.05);
+  }
+
+  .gallery-item p {
+    margin: 0.5rem 0 0;
+    font-size: 0.9rem;
+    color: var(--gris-oscuro);
+  }
+
+  /* Botón WhatsApp */
+  .whatsapp-button {
+    display: inline-flex;
+    align-items: center;
+    background-color: #25d366;
+    color: white;
+    padding: 0.7rem 1.2rem;
+    border-radius: 50px;
+    font-weight: bold;
+    text-decoration: none;
+    font-size: 1rem;
+    box-shadow: 0 3px 6px rgba(0,0,0,0.3);
+    transition: background-color 0.3s;
+  }
+
+  .whatsapp-button:hover {
+    background-color: #1ebe57;
+  }
+
+  .whatsapp-button svg {
+    margin-right: 0.5rem;
+    width: 28px;
+    height: 28px;
+  }
+
+  /* Sección contacto */
+  #contacto {
+    text-align: center;
+  }
+
+  /* Lightbox (imagen grande) */
+  #lightbox {
+    position: fixed;
+    display: none;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: rgba(0,0,0,0.8);
+    justify-content: center;
+    align-items: center;
+    z-index: 2000;
+    cursor: pointer;
+  }
+
+  #lightbox img {
+    max-width: 90%;
+    max-height: 90%;
+    border-radius: 8px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.5);
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1 id="logo">Accesorios Cel</h1>
+  <div class="menu-toggle" id="menu-toggle" aria-label="Abrir menú" role="button" tabindex="0">
+    <div></div>
+    <div></div>
+    <div></div>
+  </div>
+  <nav id="nav-menu" aria-label="Menú de navegación">
+    <a href="#inicio">Inicio</a>
+    <a href="#galeria">Galería</a>
+    <a href="#contacto">Contacto</a>
+  </nav>
+</header>
+
+<main>
+  <section id="inicio" tabindex="-1">
+    <h2>Bienvenido a Accesorios Cel</h2>
+    <p>Encuentra los mejores cargadores, cables, audífonos, baterías portátiles y bocinas para tu celular.</p>
+  </section>
+
+  <section id="galeria" tabindex="-1">
+    <h2>Galería de Productos</h2>
+    <div class="gallery">
+
+      <div class="gallery-item">
+        <img src="https://i.postimg.cc/565ymwcr/1722025117443-1722025107314-1722025106930.jpg" alt="Cargadores y cables" />
+        <p>Cargadores rápidos y cables USB resistentes para todo tipo de celulares.</p>
+      </div>
+
+      <div class="gallery-item">
+        <img src="https://i.postimg.cc/HrpxvVdk/WE-102-1.jpg" alt="Audífonos inalámbricos" />
+        <p>Audífonos Bluetooth con sonido estéreo y diseño cómodo.</p>
+      </div>
+
+      <div class="gallery-item">
+        <img src="https://i.postimg.cc/V0PJggKJ/D-NQ-NP-704590-MLM79563949621-092024-O-lote-10pz-cable-usb-a-tipo-c-30a-marca-nebro-1m-longitud.webp" alt="Cable USB tipo C" />
+        <p>Cable USB tipo C de alta velocidad y carga rápida, 1 metro.</p>
+      </div>
+
+      <div class="gallery-item">
+        <img src="https://i.postimg.cc/dDBbFBCv/61-hf-Ex-MCw-L.jpg" alt="Batería portátil compacta" />
+        <p>Power bank portátil para mantener tu celular siempre cargado.</p>
+      </div>
+
+      <div class="gallery-item">
+        <img src="https://i.postimg.cc/Kk7dR7sP/61u3-RJUDhu-L.jpg" alt="Batería portátil de alta capacidad" />
+        <p>Batería externa con gran capacidad para múltiples cargas.</p>
+      </div>
+
+      <div class="gallery-item">
+        <img src="https://i.postimg.cc/vxQC91pp/EP-T6530-NBEGCA-1.jpg" alt="Bocinas Bluetooth" />
+        <p>Bocinas inalámbricas con sonido potente y batería duradera.</p>
+      </div>
+
+      <div class="gallery-item">
+        <img src="https://i.postimg.cc/vcZpZV7n/GAR158-BK-1.jpg" alt="Audífonos con micrófono" />
+        <p>Audífonos con micrófono para llamadas claras y música nítida.</p>
+      </div>
+
+      <div class="gallery-item">
+        <img src="https://i.postimg.cc/BtsrRyXM/wd-115f.jpg" alt="Bocinas compactas" />
+        <p>Mini bocinas portátiles para música en cualquier lugar.</p>
+      </div>
+
+      <!-- Nuevas imágenes con descripción -->
+      <div class="gallery-item">
+        <img src="https://i.postimg.cc/kDn5rWx9/imagen1.jpg" alt="Accesorio de carga rápida" />
+        <p>Accesorio de carga rápida para dispositivos móviles.</p>
+      </div>
+
+      <div class="gallery-item">
+        <img src="https://i.postimg.cc/NLpjQL4X/imagen2.jpg" alt="Cable USB resistente" />
+        <p>Cable USB resistente con protección anti-torsión.</p>
+      </div>
+
+      <div class="gallery-item">
+        <img src="https://i.postimg.cc/crC4CZ9b/imagen3.jpg" alt="Batería externa ligera" />
+        <p>Batería externa ligera y eficiente para carga en movimiento.</p>
+      </div>
+
+    </div>
+  </section>
+
+  <section id="contacto" tabindex="-1">
+    <h2>Contacto</h2>
+    <p>¿Tienes dudas o quieres hacer un pedido? Contáctanos por WhatsApp:</p>
+    <a 
+      href="https://wa.me/5215615864343" 
+      target="_blank" 
+      rel="noopener noreferrer" 
+      class="whatsapp-button" 
+      aria-label="Enviar mensaje por WhatsApp al 5615864343"
+    >
+      <!-- Ícono original WhatsApp completo -->
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" aria-hidden="true" focusable="false" fill="white" width="28" height="28">
+        <circle cx="16" cy="16" r="16" fill="#25D366"/>
+        <path fill="#fff" d="M23.6 20.7c-.3-.1-1.7-.8-2-.9-.3-.1-.5-.2-.7.2s-.8.9-1 .9c-.2 0-.4 0-.6-.1-.5-.1-1-.6-1.2-1-.1-.2-1-.9-1-.9s-.3-.3-.3-.6.3-.7.4-.8c.1-.1.2-.2.3-.3.1-.1.1-.2.2-.3.1-.1 0-.3-.1-.4-.1-.1-1-.9-1-1.7s.6-1.5.9-1.7c.2-.1.4-.2.6-.2.2 0 .5 0 .7.1s.3.1.5.1.2 0 .3-.1.3-.2.5-.3c.2-.1.4-.2.6-.3.2-.1.3-.1.4-.1s.4 0 .6.1.5.3.7.6c.3.4.4.8.3 1.1-.1.4-.3.7-.7 1.3s-.7 1.2-.7 1.4.3.5.6.8c.3.3.8.7 1.1.8.4.1.6.1.8.1.2 0 .4-.1.6-.2.2-.1.4-.3.6-.4.2-.1.3-.1.4-.1s.3 0 .6.1c.3.1.6.4.7.8.1.5 0 .8-.3 1.1-.3.3-.8.6-1.1.7-.3.1-.6.2-.8.2z"/>
+      </svg>
+      WhatsApp
+    </a>
+  </section>
+</main>
+
+<!-- Lightbox para imagen ampliada -->
+<div id="lightbox" role="dialog" aria-modal="true" tabindex="-1">
+  <img src="" alt="Imagen ampliada" />
+</div>
+
+<script>
+  const menuToggle = document.getElementById('menu-toggle');
+  const navMenu = document.getElementById('nav-menu');
+  const logo = document.getElementById('logo');
+  const lightbox = document.getElementById('lightbox');
+  const lightboxImage = lightbox.querySelector('img');
+
+  // Toggle menu hamburguesa
+  menuToggle.addEventListener('click', () => {
+    navMenu.classList.toggle('active');
+  });
+
+  // Cerrar menú al hacer click en enlace
+  navMenu.querySelectorAll('a').forEach(link => {
+    link.addEventListener('click', () => {
+      navMenu.classList.remove('active');
+    });
+  });
+
+  // Scroll arriba al clicar logo
+  logo.addEventListener('click', () => {
+    window.scrollTo({top: 0, behavior: 'smooth'});
+  });
+
+  // Abrir imagen en lightbox al hacer click
+  document.querySelectorAll('.gallery-item img').forEach(img => {
+    img.addEventListener('click', () => {
+      lightboxImage.src = img.src;
+      lightboxImage.alt = img.alt;
+      lightbox.style.display = 'flex';
+      lightbox.focus();
+    });
+  });
+
+  // Cerrar lightbox al hacer click fuera de la imagen o presionar ESC
+  lightbox.addEventListener('click', (e) => {
+    if (e.target === lightbox || e.target === lightboxImage) {
+      lightbox.style.display = 'none';
+      lightboxImage.src = '';
+      lightboxImage.alt = '';
+    }
+  });
+
+  // Cerrar con ESC
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && lightbox.style.display === 'flex') {
+      lightbox.style.display = 'none';
+      lightboxImage.src = '';
+      lightboxImage.alt = '';
+    }
+  });
+</script>
+
+</body>
+</html>
